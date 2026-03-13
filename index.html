@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#111; color:#0f0; font-family:monospace; display:flex; flex-direction:column; align-items:center;">
+    
+    <h3>The Instruction Walker</h3>
+    
+    <div style="margin-bottom: 20px;">
+        <label>Movement Code (0-3): </label>
+        <input type="text" id="code" value="010312" style="background:#222; color:#0f0; border:1px solid #0f0; padding:5px;">
+        <button onclick="draw()" style="cursor:pointer;">Execute</button>
+    </div>
+
+    <canvas id="walkCanvas" width="500" height="500" style="border:1px solid #333;"></canvas>
+
+    <script>
+        function draw() {
+            const canvas = document.getElementById('walkCanvas');
+            const ctx = canvas.getContext('2d');
+            const code = document.getElementById('code').value;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.strokeStyle = '#0f0';
+            
+            let x = 250, y = 250;
+            ctx.moveTo(x, y);
+
+            // The system "reads" your code 100 times to build the structure
+            for (let i = 0; i < 1000; i++) {
+                const command = code[i % code.length];
+                const step = 10;
+
+                if (command === '0') y -= step; // Up
+                if (command === '1') x += step; // Right
+                if (command === '2') y += step; // Down
+                if (command === '3') x -= step; // Left
+                
+                ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+        }
+        draw(); // Initial draw
+    </script>
+</body>
+</html>
